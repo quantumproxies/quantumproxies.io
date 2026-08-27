@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-navy-900 text-slate-100 antialiased;
+  background-image:
+    radial-gradient(60% 55% at 15% -5%, rgba(43, 157, 244, 0.16), transparent 60%),
+    radial-gradient(50% 50% at 95% 0%, rgba(56, 189, 248, 0.1), transparent 55%),
+    linear-gradient(180deg, #0a1424 0%, #081120 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Custom selection */
+::selection {
+  background: rgba(43, 157, 244, 0.35);
+  color: #fff;
+}
+
+/* Thin, on-brand scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(43, 157, 244, 0.25);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(43, 157, 244, 0.45);
+  background-clip: padding-box;
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.03] backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/10 bg-navy-800/70 backdrop-blur-xl;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-white to-azure-400 bg-clip-text text-transparent;
+  }
+  .text-gradient-azure {
+    @apply bg-gradient-to-r from-azure-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+  .hairline {
+    @apply border-white/[0.08];
+  }
+}
+
+/* On-brand range slider (used in the Dataset Builder) */
+.qp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2b9df4, #38bdf8);
+  outline: none;
+}
+.qp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #2b9df4;
+  box-shadow: 0 0 0 4px rgba(43, 157, 244, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.qp-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.qp-range::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #2b9df4;
+  cursor: pointer;
+}
+
+/* Animated conic glow ring used behind hero elements */
+.conic-glow {
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    rgba(43, 157, 244, 0) 0deg,
+    rgba(43, 157, 244, 0.5) 90deg,
+    rgba(56, 189, 248, 0.25) 180deg,
+    rgba(43, 157, 244, 0) 360deg
+  );
+}
