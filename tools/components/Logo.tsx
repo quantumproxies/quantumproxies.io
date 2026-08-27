@@ -24,13 +24,20 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, showParent = false }: { className?: string; showParent?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark />
-      <span className="text-lg font-bold tracking-tight">
-        <span className="text-white">Quantum</span>
-        <span className="text-azure-400">Proxies</span>
+      <span className="leading-none">
+        <span className="text-lg font-bold tracking-tight">
+          <span className="text-white">Quantic</span>
+          <span className="text-azure-400">Data</span>
+        </span>
+        {showParent && (
+          <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-wider text-slate-500">
+            by QuantumProxies
+          </span>
+        )}
       </span>
     </span>
   );

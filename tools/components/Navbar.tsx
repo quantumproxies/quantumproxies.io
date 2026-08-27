@@ -19,8 +19,11 @@ export function Navbar() {
           <Logo />
         </Link>
         <div className="hidden items-center gap-1 md:flex">
+          <Link href="/free-tools" className="rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:text-white">
+            Free tools
+          </Link>
           <Link href="/#tools" className="rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:text-white">
-            Tools
+            Playgrounds
           </Link>
           <Link href="/dataset-builder" className="rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:text-white">
             Dataset Builder

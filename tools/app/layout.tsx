@@ -7,14 +7,14 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    default: "QuantumProxies Tools — Web-data playground & Dataset Builder",
-    template: "%s · QuantumProxies Tools",
+    default: "QuanticData — Free web-data tools, Dataset Builder & scraper playgrounds",
+    template: "%s · QuanticData",
   },
   description:
-    "Free interactive tools for scraping, SERP, maps, price monitoring and dataset building — powered by 90M+ residential IPs. Try live, then run for real with 5,000 free credits.",
+    "Free browser tools for scraping & SEO — proxy format converter, user-agent generator, cURL-to-code, UULE generator, JSON⇄CSV — plus a Dataset Builder and live scraper playgrounds. Powered by 90M+ residential IPs.",
   metadataBase: new URL("https://quantumproxies.io"),
   openGraph: {
-    title: "QuantumProxies Tools",
+    title: "QuanticData — Free web-data tools",
     description: site.tagline,
     type: "website",
   },

@@ -1,13 +1,19 @@
-# QuantumProxies Tools
+# QuanticData
 
-Interactive, top-of-funnel web-data tools for [quantumproxies.io](https://quantumproxies.io) —
-a **Dataset Builder** plus a live playground for every collector/scraper. Each tool
-demonstrates real output on **sample data**, then funnels the visitor to register with
-**5,000 free credits** to run it for real.
+The web-data tools suite for [QuantumProxies](https://quantumproxies.io). Three surfaces,
+one funnel to **5,000 free credits**:
 
-This is a marketing / lead-gen surface: it never exposes API keys and makes no live
-external requests — the "Run" action is a scripted demo. That keeps it safe to host
-publicly while it acquires customers via SEO and product-led try-before-you-buy.
+1. **Free tools** (`/free-tools`) — genuinely free, 100%-client-side utilities built to
+   earn citations & backlinks: proxy format converter, user-agent generator, cURL-to-code,
+   Google UULE generator, JSON⇄CSV converter, robots.txt tester. No account, no backend,
+   nothing leaves the browser.
+2. **Live playgrounds** (`/tools/<slug>`) — one per collector/scraper; real output shape on
+   **sample data**, gated to registration after a couple of demo runs.
+3. **Dataset Builder** (`/dataset-builder`) — flagship visual builder with live pricing.
+
+No API keys are ever exposed and the playgrounds make no live external requests (the "Run"
+is a scripted demo), so the whole app is safe to host publicly while it acquires customers
+via SEO and product-led try-before-you-buy.
 
 ## Stack
 
@@ -40,11 +46,22 @@ lib/
   site.ts                  Brand + funnel config (all CTAs point here)
 ```
 
-## Adding a tool
+## Adding a playground
 
 Append an entry to `tools` in `lib/tools.ts` (icon is a string key resolved via
 `components/icons.ts`). The hub card and its `/tools/<slug>` playground are generated
 automatically. Ship the most-requested collectors first as demand grows.
+
+## Adding a free tool
+
+1. Add metadata to `freeTools` in `lib/freetools.ts` (slug, name, icon key, tagline,
+   description, SEO keywords).
+2. Build the interactive component in `components/freetools/<Name>.tsx` (client, using the
+   shared `ui.tsx` primitives and `CopyButton`). Keep it 100% client-side.
+3. Register it by slug in `components/freetools/registry.tsx`.
+
+The `/free-tools` index, the `/free-tools/<slug>` page, the home showcase and the footer
+all pick it up automatically.
 
 ## Rebranding the suite
 

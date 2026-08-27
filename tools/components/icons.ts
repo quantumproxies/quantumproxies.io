@@ -13,6 +13,11 @@ import {
   Home,
   Star,
   Newspaper,
+  Shuffle,
+  Bot,
+  TerminalSquare,
+  Braces,
+  ShieldCheck,
 } from "lucide-react";
 
 /**
@@ -35,6 +40,11 @@ export const iconMap: Record<string, LucideIcon> = {
   home: Home,
   star: Star,
   newspaper: Newspaper,
+  shuffle: Shuffle,
+  bot: Bot,
+  terminal: TerminalSquare,
+  braces: Braces,
+  shield: ShieldCheck,
 };
 
 export type IconKey = keyof typeof iconMap;

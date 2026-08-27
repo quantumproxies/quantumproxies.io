@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { site } from "@/lib/site";
-import { tools } from "@/lib/tools";
+import { freeTools } from "@/lib/freetools";
 
 export function Footer() {
   return (
@@ -9,19 +9,19 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-14">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <Logo />
+            <Logo showParent />
             <p className="mt-4 max-w-xs text-sm text-slate-400">
-              {site.tagline} Every tool runs on QuantumProxies&rsquo; residential
-              network across 200+ countries.
+              {site.tagline} Free browser tools plus live playgrounds on{" "}
+              {site.parent}&rsquo; residential network across 200+ countries.
             </p>
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-white">Tools</h4>
+            <h4 className="text-sm font-semibold text-white">Free tools</h4>
             <ul className="mt-4 space-y-2.5">
-              {tools.slice(0, 6).map((t) => (
+              {freeTools.map((t) => (
                 <li key={t.slug}>
                   <Link
-                    href={t.slug === "dataset-builder" ? "/dataset-builder" : `/tools/${t.slug}`}
+                    href={`/free-tools/${t.slug}`}
                     className="text-sm text-slate-400 transition hover:text-azure-400"
                   >
                     {t.name}

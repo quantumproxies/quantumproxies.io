@@ -1,14 +1,18 @@
 /**
  * Central brand + funnel configuration.
- * Every CTA in the app funnels to the free-credits registration flow.
+ *
+ * QuanticData is the free-tools / web-data suite; it funnels to the parent
+ * product, QuantumProxies, whose registration grants the free credits.
+ * Change names/URLs here and the whole app follows.
  */
 
-const UTM = "utm_source=tools&utm_medium=app&utm_campaign=free_credits";
+const UTM = "utm_source=quanticdata&utm_medium=tools&utm_campaign=free_credits";
 
 export const site = {
-  name: "QuantumProxies",
+  name: "QuanticData",
+  parent: "QuantumProxies",
   domain: "quantumproxies.io",
-  tagline: "Web-data tools, powered by 90M+ residential IPs.",
+  tagline: "Free web-data tools, powered by 90M+ residential IPs.",
   freeCredits: "5,000",
   urls: {
     home: `https://quantumproxies.io/?${UTM}`,
