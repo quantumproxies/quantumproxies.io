@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Proxies & Web Data at Scale – Volume Pricing | Quantum Proxies</title>
+  <meta name="description" content="Enterprise plans for residential proxies, SERP & Scraper APIs and ready-made datasets. Committed volume from 1 TB/month, dedicated pools, 99.9% SLA, invoicing and a named engineer. From $1.40/GB premium residential." />
+  <link rel="canonical" href="https://quantumproxies.io/enterprise" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quantumproxies.io/enterprise" />
+  <meta property="og:title" content="Enterprise Proxies & Web Data at Scale | Quantum Proxies" />
+  <meta property="og:description" content="Committed-volume pricing for residential bandwidth, web data APIs and datasets. Dedicated pools, SLA, invoicing, named engineer." />
+  <meta property="og:image" content="https://quantumproxies.io/og/default.png" />
+  <meta name="theme-color" content="#7c3aed" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://quantumproxies.io" },
+          { "@type": "ListItem", "position": 2, "name": "Enterprise", "item": "https://quantumproxies.io/enterprise" }
+        ]
+      },
+      {
+        "@type": "Service",
+        "serviceType": "Enterprise Proxy & Web Data Service",
+        "name": "Quantum Proxies Enterprise",
+        "provider": { "@type": "Organization", "name": "QuantumProxies.io", "url": "https://quantumproxies.io" },
+        "areaServed": "Worldwide",
+        "description": "Committed-volume plans for residential, datacenter and mobile proxy bandwidth, SERP and Scraper APIs, and ready-made datasets, with dedicated pools, SLA and invoicing.",
+        "offers": [
+          { "@type": "Offer", "name": "Fusion – 1 TB/month", "price": "1900", "priceCurrency": "USD", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.90", "priceCurrency": "USD", "unitText": "GB premium residential" } },
+          { "@type": "Offer", "name": "Collider – 5 TB/month", "price": "8250", "priceCurrency": "USD", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.65", "priceCurrency": "USD", "unitText": "GB premium residential" } },
+          { "@type": "Offer", "name": "Singularity – 20 TB+/month", "priceCurrency": "USD", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.40", "priceCurrency": "USD", "unitText": "GB premium residential" } }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What counts as enterprise volume?", "acceptedAnswer": { "@type": "Answer", "text": "Roughly 1 TB of residential bandwidth a month, 5 million web data API requests a month, or 10 million delivered dataset records a month. Below that, the pay-as-you-go plans are usually the better deal and need no contract." } },
+          { "@type": "Question", "name": "Do I have to sign an annual contract?", "acceptedAnswer": { "@type": "Answer", "text": "No. Enterprise plans are monthly commitments; an annual term unlocks a further discount and price lock. Unused committed volume rolls over for one month." } },
+          { "@type": "Question", "name": "Can I pay by invoice or wire?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Enterprise accounts are invoiced monthly with net-30 terms and can pay by wire, card, PayPal or crypto (USDT, BTC, ETH and 300+ others), with a VAT invoice for EU companies." } },
+          { "@type": "Question", "name": "Is there an SLA?", "acceptedAnswer": { "@type": "Answer", "text": "Enterprise plans carry a 99.9% monthly uptime SLA on the proxy gateways and APIs, with service credits if we miss it, plus a named engineer reachable on a shared Slack or Telegram channel." } },
+          { "@type": "Question", "name": "Can you build a custom scraper or dataset for us?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The 74 ready-made scraper APIs are built on an internal collector framework; on Collider and Singularity data plans we build and maintain custom collectors for your targets and deliver on schedule to S3, GCS, BigQuery, Snowflake or a webhook." } },
+          { "@type": "Question", "name": "How is this different from Bright Data or Oxylabs enterprise?", "acceptedAnswer": { "@type": "Answer", "text": "Their $2.50/GB floor sits behind a $2,000–$2,500 monthly commitment. Our 1 TB tier starts at $1.90/GB premium and $0.70/GB Residential Basic on the same 90M+ pool, with the same SLA, DPA and invoicing, and no seat fees." } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #000;
+      --bg-2: #07070c;
+      --card: #0b0b13;
+      --card-2: #10101a;
+      --border: #1f2937;
+      --border-2: #2b3345;
+      --text: #d1d5db;
+      --text-2: #9ca3af;
+      --white: #fff;
+      --violet: #7c3aed;
+      --violet-2: #a78bfa;
+      --cyan: #22d3ee;
+      --cyan-2: #67e8f9;
+      --green: #34d399;
+      --grad: linear-gradient(90deg, #7c3aed 0%, #22d3ee 100%);
+      --radius: 16px;
+      --max: 72rem;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { color: var(--cyan-2); }
+    h1, h2, h3, h4 { color: var(--white); margin: 0; line-height: 1.2; font-weight: 700; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); letter-spacing: -0.01em; }
+    h3 { font-size: 1.15rem; }
+    p { margin: 0 0 1rem; }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    code { color: var(--cyan-2); background: #0d1117; border: 1px solid var(--border); padding: .15rem .45rem; border-radius: .35rem; font-size: .85em; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 4.5rem 0; }
+    .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--violet-2); margin-bottom: .9rem; }
+    .lead { font-size: 1.1rem; color: var(--text-2); max-width: 46rem; }
+    .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* nav */
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .6rem; color: var(--white); font-weight: 800; font-size: 1.05rem; }
+    .brand .dot { width: 26px; height: 26px; border-radius: 8px; background: var(--grad); box-shadow: 0 0 18px rgba(124,58,237,.6); }
+    .nav-links { display: flex; gap: 1.4rem; font-size: .9rem; font-weight: 600; }
+    .nav-links a { color: var(--text); }
+    .nav-links a:hover { color: var(--white); }
+    @media (max-width: 760px) { .nav-links { display: none; } }
+
+    /* buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.4rem; border-radius: 12px; font-weight: 700; font-size: .95rem; border: 1px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; white-space: nowrap; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--grad); color: var(--white); box-shadow: 0 8px 30px rgba(124,58,237,.35); }
+    .btn-primary:hover { color: var(--white); box-shadow: 0 8px 40px rgba(34,211,238,.35); }
+    .btn-ghost { background: transparent; color: var(--white); border-color: var(--border-2); }
+    .btn-ghost:hover { background: var(--card-2); color: var(--white); }
+    .btn-sm { padding: .6rem 1rem; font-size: .85rem; }
+
+    /* hero */
+    .hero { position: relative; overflow: hidden; padding: 6rem 0 4rem; }
+    .hero::before { content: ""; position: absolute; inset: -20% -10% auto -10%; height: 70%; background:
+      radial-gradient(60% 60% at 20% 30%, rgba(124,58,237,.35), transparent 60%),
+      radial-gradient(50% 50% at 80% 20%, rgba(34,211,238,.25), transparent 60%);
+      filter: blur(20px); pointer-events: none; }
+    .hero .wrap { position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+    .hero-note { margin-top: 1rem; font-size: .85rem; color: var(--text-2); }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+    .stat { background: rgba(11,11,19,.8); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+    .stat b { display: block; color: var(--white); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+    .stat span { font-size: .8rem; color: var(--text-2); }
+
+    /* logos strip */
+    .strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-2); padding: 1.2rem 0; }
+    .strip .wrap { display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: center; font-size: .8rem; color: var(--text-2); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .strip .wrap span::before { content: "✓ "; color: var(--green); }
+
+    /* tabs */
+    .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin: 2rem 0 1.5rem; }
+    .tab { padding: .6rem 1.1rem; border-radius: 999px; border: 1px solid var(--border-2); background: transparent; color: var(--text); font-weight: 600; font-size: .9rem; cursor: pointer; font-family: inherit; }
+    .tab[aria-selected="true"] { background: var(--card-2); color: var(--white); border-color: var(--violet); box-shadow: inset 0 0 0 1px rgba(124,58,237,.4); }
+    .panel[hidden] { display: none; }
+
+    /* pricing cards */
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+    .plan { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.6rem; display: flex; flex-direction: column; gap: 1rem; }
+    .plan.featured { border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box; box-shadow: 0 20px 60px rgba(124,58,237,.18); }
+    .plan .badge { position: absolute; top: -12px; right: 1.2rem; background: var(--grad); color: var(--white); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; }
+    .plan .name { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--violet-2); }
+    .plan .volume { color: var(--white); font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .plan .volume small { display: block; font-size: .85rem; font-weight: 600; color: var(--text-2); letter-spacing: 0; margin-top: .2rem; }
+    .rates { display: grid; gap: .45rem; padding: .9rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .rate { display: flex; justify-content: space-between; align-items: baseline; font-size: .9rem; }
+    .rate span { color: var(--text-2); }
+    .rate b { color: var(--white); font-size: 1.05rem; }
+    .rate b em { font-style: normal; color: var(--text-2); font-size: .75rem; font-weight: 600; margin-left: .25rem; }
+    .rate .was { color: var(--text-2); text-decoration: line-through; font-size: .75rem; margin-right: .35rem; }
+    .feats { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-size: .9rem; }
+    .feats li { padding-left: 1.4rem; position: relative; }
+    .feats li::before { content: ""; position: absolute; left: 0; top: .5em; width: .7rem; height: .7rem; border-radius: 50%; background: var(--grad); }
+    .plan .from { font-size: .85rem; color: var(--text-2); }
+    .plan .from b { color: var(--white); font-size: 1.2rem; }
+    .plan .btn { margin-top: auto; }
+    .fine { font-size: .8rem; color: var(--text-2); margin-top: 1.2rem; }
+
+    /* compare table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 640px; }
+    th, td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    thead th { background: #111827; color: var(--white); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+    tbody th { color: var(--white); font-weight: 600; }
+    tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+    td.hl { color: var(--cyan-2); font-weight: 700; }
+    td.good { color: var(--green); font-weight: 700; }
+
+    /* feature grid */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; }
+    .card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(124,58,237,.15); color: var(--cyan-2); font-weight: 800; margin-bottom: .9rem; border: 1px solid rgba(124,58,237,.35); }
+    .card h3 { margin-bottom: .4rem; }
+    .card p { color: var(--text-2); font-size: .92rem; margin: 0; }
+
+    /* estimator */
+    .est { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.5rem; }
+    @media (max-width: 900px) { .est { grid-template-columns: 1fr; } }
+    .est .card { padding: 1.6rem; }
+    .field { margin-bottom: 1.2rem; }
+    .field label { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 600; color: var(--white); margin-bottom: .45rem; }
+    .field label output { color: var(--cyan-2); }
+    input[type=range] { width: 100%; accent-color: var(--violet); }
+    .seg { display: inline-flex; border: 1px solid var(--border-2); border-radius: 10px; overflow: hidden; }
+    .seg button { background: transparent; color: var(--text); border: 0; padding: .45rem .8rem; font-family: inherit; font-weight: 600; font-size: .82rem; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--violet); color: var(--white); }
+    .result { display: grid; gap: .8rem; }
+    .result .big { font-size: 2.4rem; font-weight: 800; color: var(--white); letter-spacing: -0.02em; line-height: 1; }
+    .result .big small { font-size: 1rem; color: var(--text-2); font-weight: 600; margin-left: .3rem; }
+    .result .row { display: flex; justify-content: space-between; font-size: .9rem; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+    .result .row span { color: var(--text-2); }
+    .result .row b { color: var(--white); }
+    .save { background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.35); border-radius: 12px; padding: .9rem 1rem; color: var(--green); font-weight: 700; }
+    .tier-pill { display: inline-block; padding: .3rem .7rem; border-radius: 999px; background: rgba(124,58,237,.18); border: 1px solid rgba(124,58,237,.45); color: var(--violet-2); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+    /* steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; counter-reset: step; }
+    @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+    .step { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.3rem; }
+    .step::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; font-size: .8rem; font-weight: 800; color: var(--cyan); letter-spacing: .1em; margin-bottom: .6rem; }
+    .step h3 { font-size: 1rem; margin-bottom: .3rem; }
+    .step p { font-size: .88rem; color: var(--text-2); margin: 0; }
+
+    /* use cases */
+    .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    @media (max-width: 900px) { .uses { grid-template-columns: 1fr; } }
+    .use { border-left: 3px solid; border-image: var(--grad) 1; padding: .2rem 0 .2rem 1rem; }
+    .use h3 { font-size: 1rem; margin-bottom: .3rem; }
+    .use p { color: var(--text-2); font-size: .9rem; margin: 0; }
+
+    /* contact */
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .contact > *, .two > *, .est > * { min-width: 0; }
+    @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+    form .f { margin-bottom: 1rem; }
+    form label { display: block; font-size: .82rem; font-weight: 600; color: var(--white); margin-bottom: .35rem; }
+    form input, form select, form textarea { width: 100%; background: #0d1117; color: var(--white); border: 1px solid var(--border-2); border-radius: 10px; padding: .75rem .9rem; font-family: inherit; font-size: .92rem; }
+    form input:focus, form select:focus, form textarea:focus { outline: 2px solid rgba(124,58,237,.6); border-color: var(--violet); }
+    form textarea { min-height: 96px; resize: vertical; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+    .checks { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .checks label { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--border-2); border-radius: 999px; padding: .4rem .8rem; font-size: .82rem; margin: 0; cursor: pointer; }
+    .checks input { width: auto; accent-color: var(--violet); }
+    .alt { display: grid; gap: .8rem; }
+    .alt, .alt a { min-width: 0; }
+    .alt a { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: center; justify-content: space-between; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: .9rem 1.1rem; color: var(--white); font-weight: 600; overflow-wrap: anywhere; }
+    .alt a small { color: var(--text-2); font-weight: 500; }
+    .alt a:hover { border-color: var(--violet); }
+
+    /* faq */
+    details { border: 1px solid var(--border); border-radius: 12px; background: var(--card); margin-bottom: .7rem; }
+    summary { cursor: pointer; padding: 1rem 1.2rem; color: var(--white); font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--cyan); font-size: 1.3rem; font-weight: 400; }
+    details[open] summary::after { content: "–"; }
+    details p { padding: 0 1.2rem 1.1rem; color: var(--text-2); margin: 0; font-size: .92rem; }
+
+    /* footer */
+    footer { border-top: 1px solid var(--border); padding: 2.5rem 0; font-size: .82rem; color: var(--text-2); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+    footer a { color: var(--text-2); }
+    footer a:hover { color: var(--white); }
+
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="https://quantumproxies.io"><span class="dot" aria-hidden="true"></span>QuantumProxies</a>
+      <nav class="nav-links" aria-label="Enterprise page">
+        <a href="#plans">Plans</a>
+        <a href="#compare">Compare</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#included">What's included</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#contact">Talk to sales</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Enterprise</span>
+          <h1>Terabytes of residential traffic. <span class="grad-text">Millions of results.</span> One invoice.</h1>
+          <p class="lead" style="margin-top:1.2rem">Committed-volume pricing for the teams that already run proxies, SERP scrapers and data pipelines at scale: rank-tracking SaaS, price intelligence, ad verification, AI labs. Same 90M+ IP pool, dedicated capacity, a 99.9% SLA and an engineer who answers.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">Get a volume quote</a>
+            <a class="btn btn-ghost" href="#estimator">Estimate my bill</a>
+          </div>
+          <p class="hero-note">Starts at 1 TB/month or 5M API requests/month. No seat fees, no annual lock-in required, price lock available on 12-month terms.</p>
+        </div>
+        <div class="stats" aria-label="Network facts">
+          <div class="stat"><b>90M+</b><span>residential IPs, 211 countries</span></div>
+          <div class="stat"><b>$1.40<small style="font-size:.9rem;font-weight:600">/GB</small></b><span>premium residential at 20 TB+</span></div>
+          <div class="stat"><b>99.9%</b><span>uptime SLA with service credits</span></div>
+          <div class="stat"><b>74</b><span>ready-made scraper APIs, per-record billing</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip" aria-label="Enterprise guarantees">
+      <div class="wrap">
+        <span>Dedicated pools</span><span>DPA &amp; GDPR</span><span>Net-30 invoicing</span><span>Named engineer</span><span>Ethically sourced IPs</span><span>Card, wire or crypto</span>
+      </div>
+    </div>
+
+    <!-- PLANS -->
+    <section id="plans">
+      <div class="wrap">
+        <span class="eyebrow">Volume plans</span>
+        <h2>Three tiers, three products, one balance</h2>
+        <p class="lead" style="margin-top:.8rem">Pick the product you burn the most of. Everything is billed from the same balance and the same API key, so a proxy commitment also discounts your SERP and Scraper API usage.</p>
+
+        <div class="tabs" role="tablist" aria-label="Product">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="panel-proxy" id="tab-proxy">Proxy bandwidth</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-api" id="tab-api">Web Data APIs</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-data" id="tab-data">Datasets &amp; Scraper APIs</button>
+        </div>
+
+        <!-- Proxy bandwidth -->
+        <div class="panel" id="panel-proxy" role="tabpanel" aria-labelledby="tab-proxy">
+          <div class="plans">
+            <article class="plan">
+              <div class="name">Fusion</div>
+              <div class="volume">1 TB<small>committed residential traffic / month</small></div>
+              <div class="rates">
+                <div class="rate"><span>Residential Premium</span><b><s class="was">$2.50</s>$1.90<em>/GB</em></b></div>
+                <div class="rate"><span>Residential Basic</span><b><s class="was">$1.00</s>$0.70<em>/GB</em></b></div>
+                <div class="rate"><span>Datacenter</span><b><s class="was">$0.50</s>$0.40<em>/GB</em></b></div>
+                <div class="rate"><span>Mobile 4G/5G</span><b><s class="was">$2.50</s>$2.10<em>/GB</em></b></div>
+              </div>
+              <ul class="feats">
+                <li>City, state, ASN and ZIP targeting included</li>
+                <li>Unlimited concurrent sessions, sticky up to 24 h</li>
+                <li>Sub-accounts and per-project usage reports</li>
+                <li>Priority support, 1 h response</li>
+                <li>Unused volume rolls over one month</li>
+              </ul>
+              <div class="from">from <b>$700</b>/month (Basic) · <b>$1,900</b> (Premium)</div>
+              <a class="btn btn-ghost" href="#contact" data-plan="Fusion (1 TB)">Start with Fusion</a>
+            </article>
+
+            <article class="plan featured">
+              <span class="badge">Most popular</span>
+              <div class="name">Collider</div>
+              <div class="volume">5 TB<small>committed residential traffic / month</small></div>
+              <div class="rates">
+                <div class="rate"><span>Residential Premium</span><b><s class="was">$2.50</s>$1.65<em>/GB</em></b></div>
+                <div class="rate"><span>Residential Basic</span><b><s class="was">$1.00</s>$0.60<em>/GB</em></b></div>
+                <div class="rate"><span>Datacenter</span><b><s class="was">$0.50</s>$0.32<em>/GB</em></b></div>
+                <div class="rate"><span>Mobile 4G/5G</span><b><s class="was">$2.50</s>$1.90<em>/GB</em></b></div>
+              </div>
+              <ul class="feats">
+                <li>Everything in Fusion</li>
+                <li>Dedicated residential sub-pool sized to your targets</li>
+                <li>99.9% SLA with service credits</li>
+                <li>Named engineer on a shared Slack or Telegram channel</li>
+                <li>30% off SERP &amp; Scraper API credits</li>
+                <li>Net-30 invoicing, DPA on request</li>
+              </ul>
+              <div class="from">from <b>$3,000</b>/month (Basic) · <b>$8,250</b> (Premium)</div>
+              <a class="btn btn-primary" href="#contact" data-plan="Collider (5 TB)">Get a Collider quote</a>
+            </article>
+
+            <article class="plan">
+              <div class="name">Singularity</div>
+              <div class="volume">20 TB+<small>committed residential traffic / month</small></div>
+              <div class="rates">
+                <div class="rate"><span>Residential Premium</span><b><s class="was">$2.50</s>$1.40<em>/GB</em></b></div>
+                <div class="rate"><span>Residential Basic</span><b><s class="was">$1.00</s>$0.50<em>/GB</em></b></div>
+                <div class="rate"><span>Datacenter</span><b><s class="was">$0.50</s>$0.25<em>/GB</em></b></div>
+                <div class="rate"><span>Mobile 4G/5G</span><b><s class="was">$2.50</s>$1.70<em>/GB</em></b></div>
+              </div>
+              <ul class="feats">
+                <li>Everything in Collider</li>
+                <li>Dedicated gateway endpoints and IP ranges</li>
+                <li>Custom rotation, session and geo policies</li>
+                <li>50% off SERP &amp; Scraper API credits</li>
+                <li>Quarterly capacity planning and roadmap access</li>
+                <li>12-month price lock available</li>
+              </ul>
+              <div class="from">from <b>$10,000</b>/month · custom above 100 TB</div>
+              <a class="btn btn-ghost" href="#contact" data-plan="Singularity (20 TB+)">Talk about Singularity</a>
+            </article>
+          </div>
+          <p class="fine">Struck-through prices are the public 100 GB list rate. Commitments are monthly; any proxy type can be mixed inside the committed volume at its tier rate. ISP proxies are billed per IP and discounted 15–30% by tier.</p>
+        </div>
+
+        <!-- Web Data APIs -->
+        <div class="panel" id="panel-api" role="tabpanel" aria-labelledby="tab-api" hidden>
+          <div class="plans">
+            <article class="plan">
+              <div class="name">Fusion</div>
+              <div class="volume">5M<small>SERP + Scraper API requests / month</small></div>
+              <div class="rates">
+                <div class="rate"><span>Credit discount</span><b>20%<em>off pay-as-you-go</em></b></div>
+                <div class="rate"><span>Concurrency</span><b>200<em>parallel requests</em></b></div>
+                <div class="rate"><span>Batch size</span><b>5,000<em>URLs per job</em></b></div>
+              </div>
+              <ul class="feats">
+                <li>Google, Bing, DuckDuckGo: organic, ads, shopping, news, places, AI Overviews</li>
+                <li>Extract to Markdown, HTML, JSON, with AI extraction</li>
+                <li>Failed and blocked requests never billed</li>
+                <li>Priority queue for render jobs</li>
+              </ul>
+              <div class="from">Most rank trackers and price monitors land here</div>
+              <a class="btn btn-ghost" href="#contact" data-plan="API Fusion (5M requests)">Start with Fusion</a>
+            </article>
+
+            <article class="plan featured">
+              <span class="badge">Most popular</span>
+              <div class="name">Collider</div>
+              <div class="volume">25M<small>SERP + Scraper API requests / month</small></div>
+              <div class="rates">
+                <div class="rate"><span>Credit discount</span><b>35%<em>off pay-as-you-go</em></b></div>
+                <div class="rate"><span>Concurrency</span><b>1,000<em>parallel requests</em></b></div>
+                <div class="rate"><span>Batch size</span><b>50,000<em>URLs per job</em></b></div>
+              </div>
+              <ul class="feats">
+                <li>Everything in Fusion</li>
+                <li>Reserved headless-browser capacity for JS-heavy targets</li>
+                <li>99.9% SLA on API availability</li>
+                <li>Custom parser presets built and self-healed for your targets</li>
+                <li>Webhook delivery, S3/GCS export of batch results</li>
+                <li>Named engineer, shared channel</li>
+              </ul>
+              <div class="from">SEO platforms, e-commerce intelligence, AI search products</div>
+              <a class="btn btn-primary" href="#contact" data-plan="API Collider (25M requests)">Get a Collider quote</a>
+            </article>
+
+            <article class="plan">
+              <div class="name">Singularity</div>
+              <div class="volume">100M+<small>SERP + Scraper API requests / month</small></div>
+              <div class="rates">
+                <div class="rate"><span>Credit discount</span><b>50%<em>off pay-as-you-go</em></b></div>
+                <div class="rate"><span>Concurrency</span><b>Unlimited<em>fair use</em></b></div>
+                <div class="rate"><span>Batch size</span><b>Unlimited<em>streamed</em></b></div>
+              </div>
+              <ul class="feats">
+                <li>Everything in Collider</li>
+                <li>Dedicated scraping cluster in your preferred region</li>
+                <li>Custom engines, fingerprints and retry policies</li>
+                <li>Bulk SERP: millions of keywords per run, hourly refresh</li>
+                <li>Private MCP endpoint for your AI agents</li>
+                <li>12-month price lock available</li>
+              </ul>
+              <div class="from">Answer engines, LLM training and grounding pipelines</div>
+              <a class="btn btn-ghost" href="#contact" data-plan="API Singularity (100M+ requests)">Talk about Singularity</a>
+            </article>
+          </div>
+          <p class="fine">Discounts apply to the per-request credit price of the SERP, Extract, Search-and-Read, Map, Crawl and AI extraction endpoints. One request is one credit regardless of result count; empty results and blocks are free.</p>
+        </div>
+
+        <!-- Datasets -->
+        <div class="panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+          <div class="plans">
+            <article class="plan">
+              <div class="name">Fusion</div>
+              <div class="volume">10M<small>delivered records / month</small></div>
+              <div class="rates">
+                <div class="rate"><span>Per-record discount</span><b>25%<em>off list</em></b></div>
+                <div class="rate"><span>Blended example</span><b><s class="was">$0.001</s>$0.00075<em>/Amazon product</em></b></div>
+                <div class="rate"><span>Scheduling</span><b>Hourly<em>runs</em></b></div>
+              </div>
+              <ul class="feats">
+                <li>All 74 ready-made scraper APIs: Google, Amazon, eBay, LinkedIn, Indeed, Zillow, YouTube, TikTok, Instagram and more</li>
+                <li>Typed rows, JSON or CSV, delivered to webhook, S3 or GCS</li>
+                <li>Blocked attempts never billed</li>
+                <li>Priority support</li>
+              </ul>
+              <div class="from">from <b>$7,500</b>/month at the blended Amazon rate</div>
+              <a class="btn btn-ghost" href="#contact" data-plan="Data Fusion (10M records)">Start with Fusion</a>
+            </article>
+
+            <article class="plan featured">
+              <span class="badge">Most popular</span>
+              <div class="name">Collider</div>
+              <div class="volume">50M<small>delivered records / month</small></div>
+              <div class="rates">
+                <div class="rate"><span>Per-record discount</span><b>40%<em>off list</em></b></div>
+                <div class="rate"><span>Blended example</span><b><s class="was">$0.001</s>$0.0006<em>/Amazon product</em></b></div>
+                <div class="rate"><span>Custom collectors</span><b>2<em>built for you</em></b></div>
+              </div>
+              <ul class="feats">
+                <li>Everything in Fusion</li>
+                <li>Two custom collectors built and maintained for your targets</li>
+                <li>Dataset delivery to BigQuery, Snowflake, Postgres or Parquet on S3</li>
+                <li>Deduplication, schema validation and freshness SLA per feed</li>
+                <li>Named data engineer, shared channel</li>
+                <li>Net-30 invoicing, DPA</li>
+              </ul>
+              <div class="from">from <b>$30,000</b>/month at the blended Amazon rate</div>
+              <a class="btn btn-primary" href="#contact" data-plan="Data Collider (50M records)">Get a Collider quote</a>
+            </article>
+
+            <article class="plan">
+              <div class="name">Singularity</div>
+              <div class="volume">250M+<small>delivered records / month</small></div>
+              <div class="rates">
+                <div class="rate"><span>Per-record discount</span><b>55%<em>off list</em></b></div>
+                <div class="rate"><span>Blended example</span><b><s class="was">$0.001</s>$0.00045<em>/Amazon product</em></b></div>
+                <div class="rate"><span>Custom collectors</span><b>Unlimited<em>fair use</em></b></div>
+              </div>
+              <ul class="feats">
+                <li>Everything in Collider</li>
+                <li>Full-catalog and full-market snapshots on your schedule</li>
+                <li>Historical backfills and change-data feeds</li>
+                <li>Dedicated collection cluster and isolated IP pool</li>
+                <li>Data licensing terms for resale and model training</li>
+                <li>12-month price lock available</li>
+              </ul>
+              <div class="from">custom, typically <b>$100,000+</b>/month</div>
+              <a class="btn btn-ghost" href="#contact" data-plan="Data Singularity (250M+ records)">Talk about Singularity</a>
+            </article>
+          </div>
+          <p class="fine">List prices per delivered record range from $0.0002 (keywords) to $0.005 (LinkedIn profiles); the tier discount applies across every collector. Records are counted only when delivered and schema-valid.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARE -->
+    <section id="compare" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="wrap">
+        <span class="eyebrow">Head to head</span>
+        <h2>The same enterprise floor, without the enterprise commitment</h2>
+        <p class="lead" style="margin:.8rem 0 1.6rem">Premium networks reach $2.50/GB only behind a monthly commitment. Our 1 TB tier is already below that, and our Residential Basic tier runs on the same pool at a third of the price.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Provider</th><th>Lowest advertised residential rate</th><th>Commitment to reach it</th><th>Seat or platform fees</th><th>Pay-as-you-go</th><th>Crypto, no KYC</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>QuantumProxies Enterprise</th><td class="good">$1.40/GB premium · $0.50/GB Basic</td><td class="good">1 TB/month from $1.90 · $0.70</td><td class="good">None</td><td class="good">Yes, from $4</td><td class="good">Yes</td></tr>
+              <tr><th>Bright Data</th><td>$2.50/GB</td><td>$1,999/month</td><td>Platform tiers</td><td>$8/GB</td><td>No</td></tr>
+              <tr><th>Oxylabs</th><td>$2.50/GB</td><td>$2,500/month</td><td>Subscription only</td><td>None</td><td>No</td></tr>
+              <tr><th>Decodo (Smartproxy)</th><td>$2.75/GB</td><td>Large subscription</td><td>Subscription</td><td>$4/GB</td><td>Partial</td></tr>
+              <tr><th>Webshare</th><td>$1.40/GB</td><td>Multi-TB subscription</td><td>Subscription</td><td>$7/GB</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Competitor figures are public list prices from each provider's pricing page as recorded in our <a href="https://quantumproxies.io/residential-proxy-pricing">monthly pricing index</a>, excluding promo codes. Verify them there; every row links to its source.</p>
+      </div>
+    </section>
+
+    <!-- ESTIMATOR -->
+    <section id="estimator">
+      <div class="wrap">
+        <span class="eyebrow">Estimator</span>
+        <h2>What would your month cost?</h2>
+        <p class="lead" style="margin:.8rem 0 1.6rem">Move the sliders. The tier is picked automatically from your residential volume, and the savings are measured against the public pay-as-you-go rates.</p>
+        <div class="est">
+          <div class="card">
+            <div class="field">
+              <label for="r-res">Residential traffic <output id="o-res">1 TB</output></label>
+              <input type="range" id="r-res" min="0" max="100" step="1" value="1" />
+              <div style="margin-top:.6rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+                <span style="font-size:.82rem;color:var(--text-2)">Pool:</span>
+                <div class="seg" role="group" aria-label="Residential pool">
+                  <button type="button" data-pool="premium" aria-pressed="true">Premium</button>
+                  <button type="button" data-pool="basic" aria-pressed="false">Basic</button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="r-dc">Datacenter traffic <output id="o-dc">0 TB</output></label>
+              <input type="range" id="r-dc" min="0" max="200" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="r-mob">Mobile traffic <output id="o-mob">0 GB</output></label>
+              <input type="range" id="r-mob" min="0" max="2000" step="10" value="0" />
+            </div>
+            <div class="field">
+              <label for="r-rec">Dataset records (blended $0.001 list) <output id="o-rec">0 M</output></label>
+              <input type="range" id="r-rec" min="0" max="300" step="1" value="0" />
+            </div>
+          </div>
+          <div class="card result">
+            <span class="tier-pill" id="e-tier">Fusion tier</span>
+            <div class="big" id="e-total">$1,900<small>/ month</small></div>
+            <div class="row"><span>Residential</span><b id="e-res">$1,900</b></div>
+            <div class="row"><span>Datacenter</span><b id="e-dc">$0</b></div>
+            <div class="row"><span>Mobile</span><b id="e-mob">$0</b></div>
+            <div class="row"><span>Datasets</span><b id="e-rec">$0</b></div>
+            <div class="row"><span>Same usage at pay-as-you-go</span><b id="e-list">$2,500</b></div>
+            <div class="save" id="e-save">You save $600 / month (24%)</div>
+            <a class="btn btn-primary" href="#contact" id="e-cta">Get this quote in writing</a>
+            <p class="fine" style="margin:0">Indicative. Final pricing depends on target mix, geo distribution and term length.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INCLUDED -->
+    <section id="included" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="wrap">
+        <span class="eyebrow">What's included</span>
+        <h2>Built for procurement, not just for engineers</h2>
+        <p class="lead" style="margin:.8rem 0 1.8rem">Everything a vendor review asks for, on every enterprise tier.</p>
+        <div class="grid">
+          <div class="card"><div class="icon">SLA</div><h3>99.9% uptime, in writing</h3><p>Monthly availability SLA on gateways and APIs, service credits if we miss it, public status page and incident post-mortems.</p></div>
+          <div class="card"><div class="icon">DPA</div><h3>GDPR &amp; CCPA paperwork</h3><p>Data processing agreement, sub-processor list, ethical sourcing statement with peer consent and compensation, security questionnaire answered within a week.</p></div>
+          <div class="card"><div class="icon">$</div><h3>Invoicing your finance team likes</h3><p>Monthly invoice, net-30, VAT invoice for EU entities, payment by wire, card, PayPal or 300+ cryptocurrencies with no KYC.</p></div>
+          <div class="card"><div class="icon">IP</div><h3>Dedicated pools and endpoints</h3><p>Residential sub-pools reserved for your targets, dedicated gateway hostnames, custom rotation and session policies, ASN and ZIP targeting.</p></div>
+          <div class="card"><div class="icon">👤</div><h3>A named engineer</h3><p>Not a ticket queue. A shared Slack or Telegram channel with the people who run the network, 1-hour response on the SLA tiers, onboarding and migration help.</p></div>
+          <div class="card"><div class="icon">API</div><h3>Team and usage controls</h3><p>Sub-accounts per team or project, spend limits, IP allowlists, usage exports and the same REST API and MCP server your engineers already use.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section>
+      <div class="wrap">
+        <span class="eyebrow">Who moves to enterprise</span>
+        <h2>Teams already paying someone else too much</h2>
+        <div class="uses" style="margin-top:1.8rem">
+          <div class="use"><h3>Rank-tracking and SEO platforms</h3><p>Tens of millions of localized SERPs a month across Google, Bing and AI Overviews. Bulk SERP jobs, per-city geo, one credit per query, no charge for empty pages.</p></div>
+          <div class="use"><h3>Price and market intelligence</h3><p>Full-catalog snapshots of Amazon, eBay, Zillow, travel and grocery sites, delivered as typed rows to your warehouse on a schedule, with a freshness SLA.</p></div>
+          <div class="use"><h3>AI labs and answer engines</h3><p>Grounding search and clean Markdown at LLM scale, RAG chunking, private MCP endpoint, licensing terms that cover training and resale.</p></div>
+          <div class="use"><h3>Ad verification and brand protection</h3><p>Residential and mobile exits in 211 countries, carrier and ASN targeting, screenshots and rendered pages to prove what users actually saw.</p></div>
+          <div class="use"><h3>Lead generation and sales intelligence</h3><p>LinkedIn, company and job-board collectors at per-record prices, deduplicated and schema-validated before they reach your CRM.</p></div>
+          <div class="use"><h3>Migrating off Bright Data or Oxylabs</h3><p>We map your current zones, endpoints and geo rules to our gateway, run a parallel week against your success-rate baseline, and only then move the traffic.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="wrap">
+        <span class="eyebrow">How it works</span>
+        <h2>From first call to production in a week</h2>
+        <div class="steps" style="margin-top:1.8rem">
+          <div class="step"><h3>Tell us the workload</h3><p>Targets, monthly volume, geo mix, success-rate baseline. A 20-minute call or a message on Telegram is enough.</p></div>
+          <div class="step"><h3>Free proof of concept</h3><p>We give you enterprise-tier credit to run your real pipeline for a week and compare cost per successful request.</p></div>
+          <div class="step"><h3>Quote and paperwork</h3><p>Fixed per-unit prices for your tier, DPA and SLA attached, monthly or annual term, invoice or prepaid balance.</p></div>
+          <div class="step"><h3>Move the traffic</h3><p>Dedicated endpoints go live, your engineer joins the shared channel, and usage reports land in your inbox every month.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <span class="eyebrow">Talk to sales</span>
+        <h2>Get a written quote within one business day</h2>
+        <p class="lead" style="margin:.8rem 0 1.8rem">Tell us what you run today. If pay-as-you-go is cheaper for your volume, we will say so.</p>
+        <div class="contact">
+          <form id="quote-form" novalidate>
+            <div class="two">
+              <div class="f"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required /></div>
+              <div class="f"><label for="q-company">Company</label><input id="q-company" name="company" autocomplete="organization" required /></div>
+            </div>
+            <div class="f"><label for="q-email">Work email</label><input id="q-email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="two">
+              <div class="f"><label for="q-plan">Interested in</label>
+                <select id="q-plan" name="plan">
+                  <option>Fusion (1 TB)</option>
+                  <option selected>Collider (5 TB)</option>
+                  <option>Singularity (20 TB+)</option>
+                  <option>API Fusion (5M requests)</option>
+                  <option>API Collider (25M requests)</option>
+                  <option>API Singularity (100M+ requests)</option>
+                  <option>Data Fusion (10M records)</option>
+                  <option>Data Collider (50M records)</option>
+                  <option>Data Singularity (250M+ records)</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="f"><label for="q-spend">Current monthly spend on proxies / data</label>
+                <select id="q-spend" name="spend">
+                  <option>Under $1,000</option>
+                  <option selected>$1,000 – $5,000</option>
+                  <option>$5,000 – $25,000</option>
+                  <option>$25,000 – $100,000</option>
+                  <option>Over $100,000</option>
+                </select>
+              </div>
+            </div>
+            <div class="f"><label>Products you use today</label>
+              <div class="checks">
+                <label><input type="checkbox" name="uses" value="Residential proxies" /> Residential proxies</label>
+                <label><input type="checkbox" name="uses" value="Datacenter / ISP" /> Datacenter / ISP</label>
+                <label><input type="checkbox" name="uses" value="SERP API" /> SERP API</label>
+                <label><input type="checkbox" name="uses" value="Scraper API" /> Scraper API</label>
+                <label><input type="checkbox" name="uses" value="Datasets" /> Datasets</label>
+              </div>
+            </div>
+            <div class="f"><label for="q-msg">Targets, volume, current provider</label><textarea id="q-msg" name="message" placeholder="e.g. 8 TB/month residential, mostly US/UK/DE e-commerce, currently on Bright Data at $2.50/GB, plus 3M Google SERPs a month"></textarea></div>
+            <button class="btn btn-primary" type="submit">Request quote</button>
+            <p class="fine" id="form-note">Opens a pre-filled email to sales. We reply within one business day.</p>
+          </form>
+          <div class="alt">
+            <a href="https://t.me/quantumproxies" rel="noopener">Telegram <small>fastest, usually minutes</small></a>
+            <a href="https://discord.gg/fX7K4DgXrD" rel="noopener">Discord <small>engineering channel</small></a>
+            <a href="mailto:support@quantumproxies.io?subject=Enterprise%20inquiry">support@quantumproxies.io <small>for procurement and paperwork</small></a>
+            <a href="https://quantumproxies.io/contact">Contact page <small>all other channels</small></a>
+            <div class="card" style="margin-top:.4rem">
+              <h3 style="font-size:1rem;margin-bottom:.4rem">Not enterprise-sized yet?</h3>
+              <p>Pay-as-you-go starts at $4 for 1 GB and $5 for 5 GB of Residential Basic, with no subscription. <a href="https://quantumproxies.io/pricing">See all plans</a> or <a href="https://app.quantumproxies.io/register">create a free account</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background:var(--bg-2);border-top:1px solid var(--border)">
+      <div class="wrap" style="max-width:52rem">
+        <span class="eyebrow">FAQ</span>
+        <h2 style="margin-bottom:1.6rem">Enterprise questions</h2>
+        <details><summary>What counts as enterprise volume?</summary><p>Roughly 1 TB of residential bandwidth a month, 5 million web data API requests a month, or 10 million delivered dataset records a month. Below that, the pay-as-you-go plans are usually the better deal and need no contract.</p></details>
+        <details><summary>Do I have to sign an annual contract?</summary><p>No. Enterprise plans are monthly commitments; an annual term unlocks a further discount and a price lock. Unused committed volume rolls over for one month.</p></details>
+        <details><summary>Can I pay by invoice or wire?</summary><p>Yes. Enterprise accounts are invoiced monthly with net-30 terms and can pay by wire, card, PayPal or crypto (USDT, BTC, ETH and 300+ others), with a VAT invoice for EU companies.</p></details>
+        <details><summary>Is there an SLA?</summary><p>Enterprise plans carry a 99.9% monthly uptime SLA on the proxy gateways and APIs, with service credits if we miss it, plus a named engineer reachable on a shared Slack or Telegram channel.</p></details>
+        <details><summary>Can you build a custom scraper or dataset for us?</summary><p>Yes. The 74 ready-made scraper APIs are built on an internal collector framework. On Collider and Singularity data plans we build and maintain custom collectors for your targets and deliver on schedule to S3, GCS, BigQuery, Snowflake or a webhook.</p></details>
+        <details><summary>How is this different from Bright Data or Oxylabs enterprise?</summary><p>Their $2.50/GB floor sits behind a $2,000–$2,500 monthly commitment. Our 1 TB tier starts at $1.90/GB premium and $0.70/GB Residential Basic on the same 90M+ pool, with the same SLA, DPA and invoicing, and no seat fees.</p></details>
+        <details><summary>Can I mix proxy types inside one commitment?</summary><p>Yes. The commitment is a monthly volume; residential, datacenter and mobile traffic each count at their tier rate against it. ISP proxies are per IP and get the tier discount on the IP price.</p></details>
+        <details><summary>Where are the IPs sourced from?</summary><p>From consenting peers in apps that disclose and compensate the bandwidth sharing, plus ISP and carrier partners. We provide the sourcing statement and abuse policy as part of the vendor review.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> QuantumProxies.io · Enterprise pricing is indicative and confirmed in writing per account.</span>
+      <span><a href="https://quantumproxies.io/pricing">Pricing</a> · <a href="https://quantumproxies.io/residential-proxy-pricing">Pricing index</a> · <a href="https://quantumproxies.io/special-solutions">Special solutions</a> · <a href="https://quantumproxies.io/terms">Terms</a> · <a href="https://quantumproxies.io/privacy">Privacy</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // ---- Single source of truth for the numbers on this page ----
+      var PRICING = {
+        list: { premium: 2.50, basic: 1.00, dc: 0.50, mobile: 2.50, record: 0.001 },
+        tiers: [
+          { name: 'Fusion',      minTB: 1,  premium: 1.90, basic: 0.70, dc: 0.40, mobile: 2.10, recordOff: 0.25 },
+          { name: 'Collider',    minTB: 5,  premium: 1.65, basic: 0.60, dc: 0.32, mobile: 1.90, recordOff: 0.40 },
+          { name: 'Singularity', minTB: 20, premium: 1.40, basic: 0.50, dc: 0.25, mobile: 1.70, recordOff: 0.55 }
+        ]
+      };
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // ---- Tabs ----
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          });
+        });
+      });
+
+      // ---- Plan buttons prefill the form ----
+      Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (a) {
+        a.addEventListener('click', function () {
+          var sel = document.getElementById('q-plan');
+          var want = a.getAttribute('data-plan');
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].text === want) { sel.selectedIndex = i; break; }
+          }
+        });
+      });
+
+      // ---- Estimator ----
+      var pool = 'premium';
+      var $ = function (id) { return document.getElementById(id); };
+      var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+
+      function tierFor(tb) {
+        var t = PRICING.tiers[0];
+        for (var i = 0; i < PRICING.tiers.length; i++) if (tb >= PRICING.tiers[i].minTB) t = PRICING.tiers[i];
+        return t;
+      }
+
+      function calc() {
+        var resTB = +$('r-res').value, dcTB = +$('r-dc').value, mobGB = +$('r-mob').value, recM = +$('r-rec').value;
+        $('o-res').textContent = resTB + ' TB';
+        $('o-dc').textContent = dcTB + ' TB';
+        $('o-mob').textContent = mobGB.toLocaleString('en-US') + ' GB';
+        $('o-rec').textContent = recM + ' M';
+
+        var t = tierFor(Math.max(resTB, dcTB / 4));
+        var res = resTB * 1000 * t[pool];
+        var dc = dcTB * 1000 * t.dc;
+        var mob = mobGB * t.mobile;
+        var rec = recM * 1e6 * PRICING.list.record * (1 - t.recordOff);
+        var total = res + dc + mob + rec;
+        var list = resTB * 1000 * PRICING.list[pool] + dcTB * 1000 * PRICING.list.dc + mobGB * PRICING.list.mobile + recM * 1e6 * PRICING.list.record;
+
+        $('e-tier').textContent = t.name + ' tier';
+        $('e-total').innerHTML = fmt(total) + '<small>/ month</small>';
+        $('e-res').textContent = fmt(res);
+        $('e-dc').textContent = fmt(dc);
+        $('e-mob').textContent = fmt(mob);
+        $('e-rec').textContent = fmt(rec);
+        $('e-list').textContent = fmt(list);
+        var saved = list - total;
+        $('e-save').textContent = list > 0 ? 'You save ' + fmt(saved) + ' / month (' + Math.round(saved / list * 100) + '%)' : 'Move a slider to estimate';
+        $('e-cta').setAttribute('data-quote', t.name + ' · ' + resTB + ' TB ' + pool + ', ' + dcTB + ' TB DC, ' + mobGB + ' GB mobile, ' + recM + 'M records ≈ ' + fmt(total) + '/month');
+      }
+
+      ['r-res', 'r-dc', 'r-mob', 'r-rec'].forEach(function (id) { $(id).addEventListener('input', calc); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-pool]'), function (b) {
+        b.addEventListener('click', function () {
+          pool = b.getAttribute('data-pool');
+          Array.prototype.forEach.call(document.querySelectorAll('[data-pool]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          calc();
+        });
+      });
+      $('e-cta').addEventListener('click', function () {
+        var msg = $('q-msg');
+        var q = $('e-cta').getAttribute('data-quote');
+        if (q && !msg.value) msg.value = 'Estimator: ' + q;
+      });
+      calc();
+
+      // ---- Quote form: mailto fallback (wire to the real contact endpoint when ported into the app) ----
+      $('quote-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = e.target;
+        var required = ['q-name', 'q-company', 'q-email'];
+        for (var i = 0; i < required.length; i++) {
+          var el = $(required[i]);
+          if (!el.value.trim() || (el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value))) { el.focus(); el.setAttribute('aria-invalid', 'true'); return; }
+          el.removeAttribute('aria-invalid');
+        }
+        var uses = Array.prototype.map.call(f.querySelectorAll('input[name=uses]:checked'), function (c) { return c.value; }).join(', ');
+        var body = [
+          'Name: ' + $('q-name').value,
+          'Company: ' + $('q-company').value,
+          'Email: ' + $('q-email').value,
+          'Plan: ' + $('q-plan').value,
+          'Current spend: ' + $('q-spend').value,
+          'Uses today: ' + (uses || '-'),
+          '',
+          $('q-msg').value
+        ].join('\n');
+        var subject = 'Enterprise quote request – ' + $('q-company').value + ' – ' + $('q-plan').value;
+        window.location.href = 'mailto:support@quantumproxies.io?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        $('form-note').textContent = 'Your email client should have opened. If not, write to support@quantumproxies.io or ping us on Telegram.';
+      });
+    })();
+  </script>
+</body>
+</html>
